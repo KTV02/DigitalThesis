@@ -91,6 +91,28 @@ The framework integrates published methods. Their code and models remain under t
 
 ---
 
+## Screenshots
+
+The application screens below were captured with synthetic demo data for one participant over 35 days.
+
+The MoodML index calculation requires the MATLAB service (license needed) and is not shown here.
+
+![Import an Apple Health export for the demo participant and select it for harmonization.](docs/screenshots/wearable-data-upload.png)
+
+Import an Apple Health export for the demo participant and select it for harmonization.
+
+![Compare synthetic PSQI responses with sleep measurements.](docs/screenshots/sleep-questionnaire.png)
+
+Compare synthetic PSQI responses with sleep measurements.
+
+![Explore the heart-rate time series in the Data Explorer.](docs/screenshots/heart-rate-time-series.png)
+
+Explore the heart-rate time series in the Data Explorer.
+
+![Review the calculated sleep metrics in the Results Explorer.](docs/screenshots/sleep-metrics-results.png)
+
+Review the calculated sleep metrics in the Results Explorer.
+
 ##  Research Context
 
 The project evaluates whether consumer smart rings can provide meaningful, interpretable physiological signals when analyzed in conjunction with validated psychological and health questionnaires under non-laboratory conditions.
