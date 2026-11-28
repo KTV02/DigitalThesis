@@ -10,10 +10,12 @@ This repository contains the complete digital version of my Master’s thesis in
 **Title:** Integrating Smart Ring Biometrics with Digital Questionnaires for Enhanced Health Insights
 The thesis investigates how heterogeneous consumer wearable data (e.g., heart rate, HRV, SpO₂, sleep metrics) can be harmonized, processed, and aligned with standardized health questionnaires such as:
 
-- PSQI (sleep quality)
-- PSS-10 (perceived stress)
-- MFI-20 (fatigue)
-- 
+- PSQI (sleep quality, weekly)
+- WHO-5 (well-being, biweekly)
+- MFI-20 (fatigue, monthly)
+- PSS-10 (perceived stress, monthly)
+- SF-36 (health status, monthly)
+
 The work focuses on:
 
 - Cross-device data harmonization  
@@ -23,7 +25,13 @@ The work focuses on:
 - Transparent stress and recovery index modeling  
 - Free-living validation under real-world conditions  
 
-The thesis PDF is available in this repository.
+The thesis PDF is available in this repository: [MasterThesisKremp.pdf](MasterThesisKremp.pdf).
+
+### Key results
+
+- Six participants wore smart rings from several manufacturers during a 91-day study period and answered the questionnaires above.
+- The median data coverage across all biometrics and devices was 77.2 %.
+- A calibration protocol against a gold-standard reference showed close heart-rate agreement at rest, but systematic underestimation and higher variance during movement, already during slow walking.
 
 ---
 
@@ -45,6 +53,41 @@ The framework was designed with a focus on:
 - Reproducibility  
 - Device-agnostic processing  
 - Clear separation of ETL, metrics, and interpretation layers  
+
+---
+
+##  Running the framework
+
+Requirements: Docker with Docker Compose. The MATLAB service needs a MATLAB license, configured through `MWI_LICENSE_FILE`, `MATLAB_LICENSE_FILE` or `MLM_LICENSE_FILE` (see `docker-compose.yml`).
+
+```bash
+docker compose up --build
+```
+
+| Service | Address | Purpose |
+|---|---|---|
+| Web interface | http://localhost:8080 | React and TypeScript frontend |
+| Backend API | http://localhost:8000 | Flask backend for parsing, metrics and analyses |
+| MATLAB service | http://localhost:9100 | Browser access to the MATLAB container |
+
+Runtime data is written to `./runtime/`.
+
+### Repository structure
+
+| Path | Content |
+|---|---|
+| `backend/` | Flask API, parsers for Apple Health, Google and Blaupunkt exports, metric computation, interpolation and the integrated analysis models |
+| `frontend/` | Web interface for uploads, project configuration, questionnaires, data exploration and results |
+| `matlab/` | Container for the MATLAB-based MoodML index calculation |
+| `docs/` | Project summary |
+
+### Third-party components
+
+The framework integrates published methods. Their code and models remain under the terms of their authors:
+
+- Anomaly detection scripts for wearable data by Gireesh K. Bogu (Stanford University), including LAAD (Bogu & Snyder, 2021): `backend/laad_covid19.py`, `backend/rhrad_offline.py`, `backend/hrosad_offline.py`
+- MoodML (D. Lim et al., 2024): the pretrained XGBoost models `backend/XGBoost_*.pkl` and the compiled MATLAB function `backend/mnsd.p`
+- The FIPS R package for biomathematical fatigue models (Wilson et al., 2020), used by `backend/fips_run.R`
 
 ---
 
