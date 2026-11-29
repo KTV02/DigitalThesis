@@ -124,3 +124,14 @@ The goal is not to replace clinical diagnostics, but to establish a transparent 
 ## License
 
 This repository is provided for academic and research purposes.
+
+## Frontend checks
+
+GitHub Actions installs dependencies from the lockfile on Node 24, type-checks and builds the React frontend, then verifies that the built HTML, JavaScript and CSS are served over HTTP. The checks run on pull requests and pushes to `main` with no backend, research data, model artifacts or MATLAB license. Use the Compose instructions above to run the full application.
+
+```bash
+cd frontend
+npm ci
+npm run build
+npm run test:smoke
+```
